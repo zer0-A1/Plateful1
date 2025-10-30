@@ -46,6 +46,9 @@ app.use('/api/videos', require('./routes/videos'));
 app.use('/api/quizzes', require('./routes/quizzes'));
 app.use('/api/reports', require('./routes/reports'));
 app.use('/api/recommendations', require('./routes/recommendations'));
+app.use('/api/notifications', require('./routes/notifications'));
+app.use('/api/analytics', require('./routes/analytics'));
+app.use('/api/ml', require('./routes/ml'));
 
 // Error handling
 app.use(notFound);
