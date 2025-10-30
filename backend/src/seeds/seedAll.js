@@ -8,9 +8,11 @@
 const mongoose = require('mongoose');
 const { seedFoods } = require('./seedFoods');
 const { seedVideos } = require('./seedVideos');
-const { seedQuizzes } = require('./seedQuizzes');
+const { seedQuizzes } = require('./seedQuizes');
 const { seedBadgesAndRewards } = require('./seedBadges');
-require('dotenv').config();
+const dotenv = require('dotenv');
+dotenv.config();
+const MONGODB_URI = process.env.MONGODB_URI;
 
 // ANSI color codes for pretty console output
 const colors = {
@@ -41,7 +43,7 @@ async function seedAll() {
     // Connect to MongoDB
     log('\n📡 Connecting to MongoDB...', 'yellow');
     await mongoose.connect(
-      process.env.MONGODB_URI || 'mongodb://localhost:27017/plateful',
+      MONGODB_URI || 'mongodb://localhost:27017/plateful',
       {
         useNewUrlParser: true,
         useUnifiedTopology: true,

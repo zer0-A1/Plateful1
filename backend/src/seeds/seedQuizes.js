@@ -6,7 +6,9 @@
 const mongoose = require('mongoose');
 const Quiz = require('../models/Quiz');
 const Video = require('../models/Video');
-require('dotenv').config();
+const dotenv = require('dotenv');
+dotenv.config();
+const MONGODB_URI = process.env.MONGODB_URI;
 
 // Quiz data with questions
 const quizzesData = [
@@ -1269,7 +1271,7 @@ console.log(`Total quizzes to seed: ${quizzesData.length}`);
 async function seedQuizzes() {
   try {
     // Connect to MongoDB
-    await mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/plateful');
+    await mongoose.connect(MONGODB_URI);
     console.log('Connected to MongoDB');
 
     // Clear existing quizzes

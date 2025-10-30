@@ -5,7 +5,9 @@
 
 const mongoose = require('mongoose');
 const Video = require('../models/Video');
-require('dotenv').config();
+const dotenv = require('dotenv');
+dotenv.config();
+const MONGODB_URI = process.env.MONGODB_URI;
 
 const videosData = [
   // PROTEIN VIDEOS (10)
@@ -819,7 +821,7 @@ console.log(`Total videos to seed: ${videosData.length}`);
 async function seedVideos() {
   try {
     // Connect to MongoDB
-    await mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/plateful');
+    await mongoose.connect(MONGODB_URI);
     console.log('Connected to MongoDB');
 
     // Clear existing videos
