@@ -5,7 +5,9 @@
 
 const mongoose = require('mongoose');
 const Food = require('../models/Food');
-require('dotenv').config();
+const dotenv = require('dotenv');
+dotenv.config();
+const MONGODB_URI = process.env.MONGODB_URI;    
 
 const foodsData = [
   // PROTEINS (50 items)
@@ -907,7 +909,7 @@ console.log(`Total foods to seed: ${allFoods.length}`);
 async function seedFoods() {
   try {
     // Connect to MongoDB
-    await mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/plateful');
+    await mongoose.connect(MONGODB_URI);
     console.log('Connected to MongoDB');
 
     // Clear existing foods

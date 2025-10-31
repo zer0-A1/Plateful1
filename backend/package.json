@@ -6,11 +6,11 @@
   "scripts": {
     "start": "node server.js",
     "dev": "nodemon server.js",
-    "seed": "node seeds/seedAll.js",
-    "seed:foods": "node seeds/seedFoods.js",
-    "seed:videos": "node seeds/seedVideos.js",
-    "seed:quizzes": "node seeds/seedQuizzes.js",
-    "seed:badges": "node seeds/seedBadges.js",
+    "seed": "node src/seeds/seedAll.js",
+    "seed:foods": "node src/seeds/seedFoods.js",
+    "seed:videos": "node src/seeds/seedVideos.js",
+    "seed:quizzes": "node src/seeds/seedQuizes.js",
+    "seed:badges": "node src/seeds/seedBadges.js",
     "test": "jest"
   },
   "keywords": ["nutrition", "children", "education"],

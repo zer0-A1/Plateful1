@@ -1,5 +1,6 @@
-require('dotenv').config();
 const express = require('express');
+const dotenv = require('dotenv');
+dotenv.config();
 const cors = require('cors');
 const helmet = require('helmet');
 const morgan = require('morgan');
@@ -46,7 +47,7 @@ app.use('/api/videos', require('./routes/videos'));
 app.use('/api/quizzes', require('./routes/quizzes'));
 app.use('/api/reports', require('./routes/reports'));
 app.use('/api/recommendations', require('./routes/recommendations'));
-app.use('/api/notifications', require('./routes/notifications'));
+app.use('/api/notifications', require('./routes/notification'));
 app.use('/api/analytics', require('./routes/analytics'));
 app.use('/api/ml', require('./routes/ml'));
 
